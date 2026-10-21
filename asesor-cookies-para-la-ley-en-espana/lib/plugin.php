@@ -77,17 +77,31 @@ class cdp_cookies {
 
 	private static function get_supported_banner_languages() {
 		return array(
-			'es' => 'ES',
-			'en' => 'EN',
-			'fr' => 'FR',
-			'de' => 'DE',
-			'it' => 'IT',
+			'es'          => 'ES',
+			'ca'          => 'ES-CA',
+			'ca_valencia' => 'ES-VAL',
+			'gl'          => 'ES-GL',
+			'eu'          => 'ES-EU',
+			'ast'         => 'ES-AST',
+			'en'          => 'EN',
+			'fr'          => 'FR',
+			'de'          => 'DE',
+			'it'          => 'IT',
 		);
 	}
 
 	private static function get_current_language() {
-		$locale = determine_locale();
-		$lang = substr( $locale, 0, 2 );
+		$locale = strtolower( str_replace( '-', '_', determine_locale() ) );
+		$locale_map = array(
+			'ca_valencia' => 'ca_valencia',
+			'gl_es'       => 'gl',
+		);
+
+		if ( isset( $locale_map[ $locale ] ) ) {
+			return $locale_map[ $locale ];
+		}
+
+		$lang = strtok( $locale, '_' );
 
 		return array_key_exists( $lang, self::get_supported_banner_languages() ) ? $lang : 'en';
 	}
@@ -96,6 +110,11 @@ class cdp_cookies {
 		$language = $language && array_key_exists( $language, self::get_supported_banner_languages() ) ? $language : self::get_current_language();
 		$texts = array(
 			'es' => 'Utilizamos cookies propias y de terceros para garantizar el funcionamiento de la web, medir su uso y mejorar nuestros servicios. Puede aceptar todas las cookies, rechazar las no necesarias o configurar sus preferencias.',
+			'ca' => 'Utilitzem cookies pròpies i de tercers per garantir el funcionament correcte del lloc web, mesurar-ne l\'ús i millorar els nostres serveis. Pots acceptar totes les cookies, rebutjar les no necessàries o configurar les teves preferències.',
+			'ca_valencia' => 'Utilitzem cookies pròpies i de tercers per a garantir el funcionament correcte del lloc web, mesurar-ne l\'ús i millorar els nostres servicis. Pots acceptar totes les cookies, rebutjar les no necessàries o configurar les teues preferències.',
+			'gl' => 'Utilizamos cookies propias e de terceiros para garantir o correcto funcionamento do sitio web, medir o seu uso e mellorar os nosos servizos. Podes aceptar todas as cookies, rexeitar as non necesarias ou configurar as túas preferencias.',
+			'eu' => 'Gure cookieak eta hirugarrenenak erabiltzen ditugu webgunearen funtzionamendu egokia bermatzeko, erabilera neurtzeko eta gure zerbitzuak hobetzeko. Cookie guztiak onar ditzakezu, beharrezkoak ez direnak baztertu edo zure hobespenak konfiguratu.',
+			'ast' => 'Usamos cookies propies y de terceros pa garantizar el funcionamientu correutu del sitiu web, midir el so usu y ameyorar los nuestros servicios. Pues aceptar toles cookies, refugar les non necesaries o configurar les tos preferencies.',
 			'en' => 'We use our own and third-party cookies to ensure the website works properly, measure usage, and improve our services. You can accept all cookies, reject non-essential cookies, or configure your preferences.',
 			'fr' => 'Nous utilisons nos propres cookies et des cookies tiers pour assurer le bon fonctionnement du site, mesurer son utilisation et améliorer nos services. Vous pouvez accepter tous les cookies, refuser les cookies non essentiels ou configurer vos préférences.',
 			'de' => 'Wir verwenden eigene Cookies und Cookies von Drittanbietern, um den Betrieb der Website sicherzustellen, die Nutzung zu messen und unsere Dienste zu verbessern. Sie können alle Cookies akzeptieren, nicht notwendige Cookies ablehnen oder Ihre Präferenzen konfigurieren.',
@@ -111,6 +130,31 @@ class cdp_cookies {
 			'es' => array(
 				'accept_all' => 'Aceptar todo',
 				'reject'     => 'Rechazar',
+				'configure'  => 'Configurar',
+			),
+			'ca' => array(
+				'accept_all' => 'Acceptar-ho tot',
+				'reject'     => 'Rebutjar',
+				'configure'  => 'Configurar',
+			),
+			'ca_valencia' => array(
+				'accept_all' => 'Acceptar-ho tot',
+				'reject'     => 'Rebutjar',
+				'configure'  => 'Configurar',
+			),
+			'gl' => array(
+				'accept_all' => 'Aceptar todas',
+				'reject'     => 'Rexeitar',
+				'configure'  => 'Configurar',
+			),
+			'eu' => array(
+				'accept_all' => 'Onartu guztiak',
+				'reject'     => 'Baztertu',
+				'configure'  => 'Konfiguratu',
+			),
+			'ast' => array(
+				'accept_all' => 'Aceptar toes',
+				'reject'     => 'Refugar',
 				'configure'  => 'Configurar',
 			),
 			'en' => array(
@@ -143,6 +187,11 @@ class cdp_cookies {
 		$language = $language && array_key_exists( $language, self::get_supported_banner_languages() ) ? $language : self::get_current_language();
 		$link_labels = array(
 			'es' => 'Política de cookies',
+			'ca' => 'Política de cookies',
+			'ca_valencia' => 'Política de cookies',
+			'gl' => 'Política de cookies',
+			'eu' => 'Cookie-politika',
+			'ast' => 'Política de cookies',
 			'en' => 'Cookie policy',
 			'fr' => 'Politique de cookies',
 			'de' => 'Cookie-Richtlinie',
@@ -286,6 +335,36 @@ class cdp_cookies {
 				'marketing'       => 'Marketing',
 				'personalization' => 'Personalización',
 			),
+			'ca' => array(
+				'necessary'       => 'Necessàries',
+				'analytics'       => 'Analítiques',
+				'marketing'       => 'Màrqueting',
+				'personalization' => 'Personalització',
+			),
+			'ca_valencia' => array(
+				'necessary'       => 'Necessàries',
+				'analytics'       => 'Analítiques',
+				'marketing'       => 'Màrqueting',
+				'personalization' => 'Personalització',
+			),
+			'gl' => array(
+				'necessary'       => 'Necesarias',
+				'analytics'       => 'Analíticas',
+				'marketing'       => 'Márketing',
+				'personalization' => 'Personalización',
+			),
+			'eu' => array(
+				'necessary'       => 'Beharrezkoak',
+				'analytics'       => 'Analitikoak',
+				'marketing'       => 'Marketina',
+				'personalization' => 'Pertsonalizazioa',
+			),
+			'ast' => array(
+				'necessary'       => 'Necesaries',
+				'analytics'       => 'Analítiques',
+				'marketing'       => 'Marketing',
+				'personalization' => 'Personalización',
+			),
 			'en' => array(
 				'necessary'       => 'Necessary',
 				'analytics'       => 'Analytics',
@@ -323,6 +402,36 @@ class cdp_cookies {
 				'analytics'       => 'Ayudan a medir el uso del sitio y mejorar sus contenidos.',
 				'marketing'       => 'Permiten publicidad, medición de campañas o personalización de anuncios.',
 				'personalization' => 'Guardan preferencias o permiten contenido externo no necesario.',
+			),
+			'ca' => array(
+				'necessary'       => 'Necessàries perquè el lloc web funcioni correctament. No es poden desactivar des d\'aquest panell.',
+				'analytics'       => 'Ajuden a mesurar l\'ús del lloc web i a millorar-ne els continguts.',
+				'marketing'       => 'Permeten publicitat, mesurament de campanyes o personalització d\'anuncis.',
+				'personalization' => 'Desen preferències o permeten contingut extern no necessari.',
+			),
+			'ca_valencia' => array(
+				'necessary'       => 'Necessàries perquè el lloc web funcione correctament. No es poden desactivar des d\'este panell.',
+				'analytics'       => 'Ajuden a mesurar l\'ús del lloc web i a millorar-ne els continguts.',
+				'marketing'       => 'Permeten publicitat, mesurament de campanyes o personalització d\'anuncis.',
+				'personalization' => 'Guarden preferències o permeten contingut extern no necessari.',
+			),
+			'gl' => array(
+				'necessary'       => 'Necesarias para que o sitio web funcione correctamente. Non se poden desactivar desde este panel.',
+				'analytics'       => 'Axudan a medir o uso do sitio web e a mellorar os seus contidos.',
+				'marketing'       => 'Permiten publicidade, medición de campañas ou personalización de anuncios.',
+				'personalization' => 'Gardan preferencias ou permiten contido externo non necesario.',
+			),
+			'eu' => array(
+				'necessary'       => 'Webguneak behar bezala funtzionatzeko beharrezkoak. Ezin dira panel honetatik desgaitu.',
+				'analytics'       => 'Webgunearen erabilera neurtzen eta edukiak hobetzen laguntzen dute.',
+				'marketing'       => 'Publizitatea, kanpainen neurketa edo iragarkien pertsonalizazioa ahalbidetzen dute.',
+				'personalization' => 'Hobespenak gordetzen dituzte edo beharrezkoa ez den kanpoko edukia ahalbidetzen dute.',
+			),
+			'ast' => array(
+				'necessary'       => 'Necesaries pa que\'l sitiu web funcione correutamente. Nun se puen desactivar dende esti panel.',
+				'analytics'       => 'Ayuden a midir l\'usu del sitiu web y a ameyorar los sos conteníos.',
+				'marketing'       => 'Permiten publicidá, midición de campañes o personalización d\'anuncios.',
+				'personalization' => 'Guarden preferencies o permiten conteníu esternu non necesariu.',
 			),
 			'en' => array(
 				'necessary'       => 'Required for the website to work correctly. They cannot be disabled from this panel.',

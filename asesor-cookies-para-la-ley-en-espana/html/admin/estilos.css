@@ -182,7 +182,7 @@
 
 .cdp-cookies-banner-button-row {
 	display: grid;
-	grid-template-columns: 44px repeat(3, minmax(0, 1fr));
+	grid-template-columns: 72px repeat(3, minmax(0, 1fr));
 	gap: 12px;
 	align-items: end;
 	padding-bottom: 12px;

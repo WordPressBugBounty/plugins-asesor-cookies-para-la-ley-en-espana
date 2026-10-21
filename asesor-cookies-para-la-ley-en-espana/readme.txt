@@ -3,8 +3,8 @@ Contributors: cdoral
 Tags: cookie, cookies, rgpd, gdpr, consent
 Requires at least: 3.5
 Requires PHP: 7.2
-Tested up to: 7.0.1
-Stable tag: 1.0.47
+Tested up to: 7.1.3
+Stable tag: 1.0.48
 License: GPLv2 or later
 
 Gestiona el consentimiento de cookies con banner, inventario, scripts por categoría y embebidos protegidos.
@@ -102,6 +102,12 @@ Google Fonts no se añade al inventario como cookie. La auditoría lo identifica
 Sí. Incluye las principales cookies de WooCommerce y la cookie técnica de Wordfence utilizada para usuarios autenticados. Añada únicamente las entradas correspondientes a servicios y funciones que realmente utilice su web. La detección de una cookie de administración no implica que se instale a los visitantes anónimos.
 
 == Changelog ==
+
+= 1.0.48 =
+* Añade catalán, valenciano, gallego, euskera y asturiano al banner, sus botones, el enlace a la política y las categorías de consentimiento.
+* Distingue correctamente el locale valenciano `ca_valencia` del catalán general.
+* Identifica los idiomas territoriales de España con el prefijo `ES-` en el administrador.
+* Probado con WordPress 7.1.3.
 
 = 1.0.47 =
 * Añade italiano a la interfaz del plugin, al banner, a sus botones y a las categorías de consentimiento.
@@ -232,6 +238,9 @@ Sí. Incluye las principales cookies de WooCommerce y la cookie técnica de Word
 * Versión inicial.
 
 == Upgrade Notice ==
+
+= 1.0.48 =
+Amplía los idiomas del banner con catalán, valenciano, gallego, euskera y asturiano.
 
 = 1.0.47 =
 Añade compatibilidad completa con italiano en la administración y en el banner de consentimiento.

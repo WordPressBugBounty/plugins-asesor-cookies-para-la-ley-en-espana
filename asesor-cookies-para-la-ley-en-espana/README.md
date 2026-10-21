@@ -3,6 +3,13 @@
 Plugin para gestionar el consentimiento de cookies en WordPress mediante banner,
 inventario, carga condicionada de scripts y protección de contenidos embebidos.
 
+## Versión 1.0.48
+
+- Añade catalán, valenciano, gallego, euskera y asturiano al banner, a sus
+  botones, al enlace de la política y a las categorías de consentimiento.
+- Distingue el locale valenciano `ca_valencia` del catalán general.
+- Agrupa sus etiquetas visibles en el administrador con el prefijo `ES-`.
+
 ## Versión 1.0.47
 
 - Añade italiano a la interfaz, al banner, a sus botones y a las categorías de
