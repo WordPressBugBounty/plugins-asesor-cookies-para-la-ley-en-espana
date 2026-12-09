@@ -134,10 +134,20 @@
 		if (preferences) {
 			preferences.hidden = false;
 		}
+
+		closePanel();
 	}
 
 	function reloadPage() {
 		window.location.reload();
+	}
+
+	function setPanelOpenState(isOpen) {
+		var banner = document.querySelector('[data-cdp-cookies-banner]');
+
+		if (banner) {
+			banner.classList.toggle('is-panel-open', !!isOpen);
+		}
 	}
 
 	function openPanel() {
@@ -147,6 +157,8 @@
 		if (panel) {
 			panel.hidden = false;
 		}
+
+		setPanelOpenState(true);
 	}
 
 	function closePanel() {
@@ -154,9 +166,22 @@
 		if (panel) {
 			panel.hidden = true;
 		}
+
+		setPanelOpenState(false);
+	}
+
+	function hasRevokedCategories(previous, next) {
+		if (!previous) {
+			return false;
+		}
+
+		return Object.keys(next).some(function(category) {
+			return category !== 'updatedAt' && !!previous[category] && !next[category];
+		});
 	}
 
 	function saveCustomConsent() {
+		var previous = readConsent();
 		var consent = buildConsent(false);
 
 		document.querySelectorAll('[data-cdp-cookies-category]').forEach(function(input) {
@@ -164,6 +189,13 @@
 		});
 
 		writeConsent(consent);
+
+		if (hasRevokedCategories(previous, consent)) {
+			hideBanner();
+			reloadPage();
+			return;
+		}
+
 		executeScripts(consent);
 		hideBanner();
 		syncPanel(consent);

@@ -3,6 +3,21 @@
 Plugin para gestionar el consentimiento de cookies en WordPress mediante banner,
 inventario, carga condicionada de scripts y protección de contenidos embebidos.
 
+## Versión 1.0.50
+
+- En pantallas muy pequeñas con el panel abierto, el texto del aviso tiene
+  desplazamiento propio y la lista de categorías conserva un alto mínimo de
+  120 px, aunque el texto legal sea largo.
+
+## Versión 1.0.49
+
+- Limita la altura del banner a la pantalla y da desplazamiento interno solo a
+  la lista de categorías: aceptar, rechazar y guardar quedan siempre visibles en
+  móvil con el panel abierto.
+- Compacta márgenes y botones en móvil solo mientras el panel está abierto.
+- Recarga la página al guardar si alguna categoría pasa de aceptada a rechazada,
+  para que los contenidos ya cargados dejen de estar activos.
+
 ## Versión 1.0.48
 
 - Añade catalán, valenciano, gallego, euskera y asturiano al banner, a sus

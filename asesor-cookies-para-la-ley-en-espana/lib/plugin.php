@@ -1914,6 +1914,7 @@ class cdp_cookies {
 					<strong><?php esc_html_e( 'Configure cookies', 'asesor-cookies-para-la-ley-en-espana' ); ?></strong>
 					<button type="button" class="cdp-cookies-button cdp-cookies-button--link" data-cdp-cookies-close><?php esc_html_e( 'close', 'asesor-cookies-para-la-ley-en-espana' ); ?></button>
 				</div>
+				<div class="cdp-cookies-panel__options" data-cdp-cookies-panel-options>
 				<div class="cdp-cookies-option">
 					<label>
 						<input type="checkbox" checked disabled>
@@ -1930,6 +1931,7 @@ class cdp_cookies {
 						<p><?php echo esc_html( self::get_front_category_description( $key ) ); ?></p>
 					</div>
 				<?php endforeach; ?>
+				</div>
 				<div class="cdp-cookies-panel__actions">
 					<button type="button" class="cdp-cookies-button cdp-cookies-button--primary" data-cdp-cookies-save><?php esc_html_e( 'Save configuration', 'asesor-cookies-para-la-ley-en-espana' ); ?></button>
 				</div>

@@ -3,8 +3,8 @@ Contributors: cdoral
 Tags: cookie, cookies, rgpd, gdpr, consent
 Requires at least: 3.5
 Requires PHP: 7.2
-Tested up to: 7.1.3
-Stable tag: 1.0.48
+Tested up to: 7.2
+Stable tag: 1.0.50
 License: GPLv2 or later
 
 Gestiona el consentimiento de cookies con banner, inventario, scripts por categoría y embebidos protegidos.
@@ -102,6 +102,15 @@ Google Fonts no se añade al inventario como cookie. La auditoría lo identifica
 Sí. Incluye las principales cookies de WooCommerce y la cookie técnica de Wordfence utilizada para usuarios autenticados. Añada únicamente las entradas correspondientes a servicios y funciones que realmente utilice su web. La detección de una cookie de administración no implica que se instale a los visitantes anónimos.
 
 == Changelog ==
+
+= 1.0.50 =
+* En pantallas muy pequeñas con el panel abierto, el texto del aviso tiene desplazamiento propio y la lista de categorías conserva un alto mínimo de 120 px, de modo que las casillas se pueden ver y marcar aunque el texto legal sea largo.
+
+= 1.0.49 =
+* Limita la altura del banner a la pantalla y da desplazamiento interno solo a la lista de categorías, de modo que aceptar, rechazar y guardar quedan siempre visibles en móvil con el panel abierto.
+* Compacta márgenes y botones del banner en móvil únicamente mientras el panel de configuración está abierto.
+* Recarga la página al guardar la configuración si alguna categoría pasa de aceptada a rechazada, para que los contenidos ya cargados dejen de estar activos.
+* Probado con WordPress 7.2.
 
 = 1.0.48 =
 * Añade catalán, valenciano, gallego, euskera y asturiano al banner, sus botones, el enlace a la política y las categorías de consentimiento.
@@ -238,6 +247,12 @@ Sí. Incluye las principales cookies de WooCommerce y la cookie técnica de Word
 * Versión inicial.
 
 == Upgrade Notice ==
+
+= 1.0.50 =
+Garantiza que las categorías se puedan ver y marcar en móviles muy pequeños aunque el texto del aviso sea largo.
+
+= 1.0.49 =
+Mantiene visibles aceptar, rechazar y guardar en móvil con el panel abierto y aplica la retirada de consentimiento sin esperar a una recarga manual.
 
 = 1.0.48 =
 Amplía los idiomas del banner con catalán, valenciano, gallego, euskera y asturiano.

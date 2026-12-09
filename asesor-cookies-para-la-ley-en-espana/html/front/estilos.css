@@ -13,6 +13,20 @@
 	color: #1f2937;
 	box-shadow: 0 16px 40px rgba(15, 23, 42, .18);
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	max-height: calc(100vh - 36px);
+	max-height: calc(100dvh - 36px);
+}
+
+.cdp-cookies-banner__body {
+	flex: 0 0 auto;
+	min-height: 0;
+}
+
+.cdp-cookies-banner:not(.is-panel-open) .cdp-cookies-banner__body {
+	overflow-y: auto;
 }
 
 .cdp-cookies-banner[hidden],
@@ -107,6 +121,10 @@
 }
 
 .cdp-cookies-panel {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-height: 0;
 	margin-top: 16px;
 	padding-top: 16px;
 	border-top: 1px solid #e5e7eb;
@@ -114,9 +132,23 @@
 
 .cdp-cookies-panel__header {
 	display: flex;
+	flex: 0 0 auto;
 	justify-content: space-between;
 	gap: 12px;
 	margin-bottom: 12px;
+}
+
+.cdp-cookies-panel__options {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.cdp-cookies-panel__actions {
+	flex: 0 0 auto;
+	padding-top: 12px;
+	border-top: 1px solid #f1f5f9;
 }
 
 .cdp-cookies-option {
@@ -269,6 +301,89 @@
 
 	.cdp-cookies-preferences--bottom {
 		left: var(--cdp-pref-x-mobile, 85%);
+	}
+
+	.cdp-cookies-banner {
+		max-height: calc(100vh - 20px);
+		max-height: calc(100dvh - 20px);
+	}
+}
+
+/* Panel abierto en pantallas estrechas o bajas (móvil vertical y apaisado). */
+@media (max-width: 760px), (max-height: 600px) {
+	.cdp-cookies-banner.is-panel-open {
+		padding: 10px;
+	}
+
+	/*
+	 * Con el panel abierto, el cuerpo y el panel dejan de ser cajas para que
+	 * texto, botones, cabecera, categorías y guardar repartan la altura del
+	 * banner directamente: el texto y las categorías ceden espacio con scroll
+	 * propio y un mínimo garantizado; los botones nunca se encogen.
+	 */
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-banner__body,
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-panel {
+		display: contents;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-banner__text {
+		flex: 0 1 auto;
+		min-height: 4.2em;
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+		font-size: 13px;
+		line-height: 1.35;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-banner__actions {
+		flex: 0 0 auto;
+		gap: 6px;
+		margin-top: 10px;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-banner__actions .cdp-cookies-button {
+		min-height: 34px;
+		padding: 6px 10px;
+		font-size: 13px;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-panel__header {
+		margin-top: 10px;
+		margin-bottom: 6px;
+		padding-top: 10px;
+		border-top: 1px solid #e5e7eb;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-panel__options {
+		min-height: 120px;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-option {
+		padding: 8px 0;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-option p {
+		margin-top: 4px;
+		font-size: 12px;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-panel__actions {
+		padding-top: 8px;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-panel__actions .cdp-cookies-button {
+		min-height: 36px;
+	}
+}
+
+/* Alturas mínimas (móvil pequeño apaisado): mínimos más bajos para que quepa todo. */
+@media (max-height: 360px) {
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-banner__text {
+		min-height: 2.8em;
+	}
+
+	.cdp-cookies-banner.is-panel-open .cdp-cookies-panel__options {
+		min-height: 72px;
 	}
 }
 
