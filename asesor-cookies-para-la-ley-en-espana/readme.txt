@@ -4,7 +4,7 @@ Tags: cookie, cookies, rgpd, gdpr, consent
 Requires at least: 3.5
 Requires PHP: 7.2
 Tested up to: 7.2
-Stable tag: 1.0.50
+Stable tag: 1.0.51
 License: GPLv2 or later
 
 Gestiona el consentimiento de cookies con banner, inventario, scripts por categoría y embebidos protegidos.
@@ -102,6 +102,11 @@ Google Fonts no se añade al inventario como cookie. La auditoría lo identifica
 Sí. Incluye las principales cookies de WooCommerce y la cookie técnica de Wordfence utilizada para usuarios autenticados. Añada únicamente las entradas correspondientes a servicios y funciones que realmente utilice su web. La detección de una cookie de administración no implica que se instale a los visitantes anónimos.
 
 == Changelog ==
+
+= 1.0.51 =
+* Permite desplazar horizontalmente la tabla de la política en móvil sin desbordar la página.
+* Al rechazar categorías, elimina las cookies accesibles declaradas en ellas y las cookies habituales de GA4 (_ga y _ga_*), preservando las necesarias y las de categorías aceptadas.
+* Repite la limpieza al cargar una página con preferencias guardadas. No puede eliminar cookies HttpOnly, de otros dominios o de rutas no accesibles desde la página actual.
 
 = 1.0.50 =
 * En pantallas muy pequeñas con el panel abierto, el texto del aviso tiene desplazamiento propio y la lista de categorías conserva un alto mínimo de 120 px, de modo que las casillas se pueden ver y marcar aunque el texto legal sea largo.
@@ -247,6 +252,9 @@ Sí. Incluye las principales cookies de WooCommerce y la cookie técnica de Word
 * Versión inicial.
 
 == Upgrade Notice ==
+
+= 1.0.51 =
+Mejora la tabla de cookies en móvil y elimina cookies accesibles de categorías rechazadas al retirar el consentimiento.
 
 = 1.0.50 =
 Garantiza que las categorías se puedan ver y marcar en móviles muy pequeños aunque el texto del aviso sea largo.

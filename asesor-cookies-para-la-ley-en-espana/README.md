@@ -3,6 +3,14 @@
 Plugin para gestionar el consentimiento de cookies en WordPress mediante banner,
 inventario, carga condicionada de scripts y protección de contenidos embebidos.
 
+## Versión 1.0.51
+
+- Tabla de política con desplazamiento horizontal y ajuste de nombres largos.
+- Limpieza de cookies declaradas al rechazar categorías, incluidas _ga y _ga_*.
+  Conserva cookies necesarias y de categorías aceptadas. El borrado se limita a
+  cookies accesibles en el dominio y rutas de la página; excluye HttpOnly y
+  cookies alojadas en dominios externos.
+
 ## Versión 1.0.50
 
 - En pantallas muy pequeñas con el panel abierto, el texto del aviso tiene

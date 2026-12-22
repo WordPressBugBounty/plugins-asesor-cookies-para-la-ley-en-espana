@@ -780,6 +780,12 @@ class cdp_cookies {
 
 		$scripts = self::get_scripts();
 		unset( $scripts['necessary'] );
+		$cookie_names = array_fill_keys( array_keys( self::get_categories() ), array() );
+		foreach ( self::get_cookie_items() as $item ) {
+			if ( isset( $cookie_names[ $item['category'] ] ) ) {
+				$cookie_names[ $item['category'] ][] = $item['name'];
+			}
+		}
 
 		wp_localize_script(
 			'cdp-cookies-front',
@@ -789,6 +795,7 @@ class cdp_cookies {
 				'maxAge'     => YEAR_IN_SECONDS,
 				'categories' => array_keys( self::get_categories() ),
 				'scripts'    => $scripts,
+				'cookieNames' => $cookie_names,
 			)
 		);
 
@@ -2034,6 +2041,7 @@ class cdp_cookies {
 
 		ob_start();
 		?>
+		<div class="cdp-cookies-policy-table-scroll" role="region" aria-label="<?php esc_attr_e( 'Cookie policy', 'asesor-cookies-para-la-ley-en-espana' ); ?>" tabindex="0">
 		<table class="cdp-cookies-policy-table">
 			<thead>
 				<tr>
@@ -2058,6 +2066,7 @@ class cdp_cookies {
 				<?php endforeach; ?>
 			</tbody>
 		</table>
+		</div>
 		<?php
 		return ob_get_clean();
 	}
